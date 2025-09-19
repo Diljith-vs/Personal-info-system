@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Added jsPDF library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        .section-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .form-input {
+            @apply w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all;
+        }
+        .btn {
+            @apply px-6 py-2 rounded-lg font-semibold text-white transition-transform transform hover:scale-105 shadow-md;
+        }
+        .btn-primary {
+            @apply bg-indigo-600 hover:bg-indigo-700;
+        }
+        .btn-danger {
+            @apply bg-red-600 hover:bg-red-700;
+        }
+        .btn-secondary {
+            @apply bg-gray-600 hover:bg-gray-700;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-indigo-100 text-gray-800 min-h-screen flex items-center justify-center p-4">
+    <!-- Login Section - Redesigned with a two-column layout -->
+    <div id="loginSection" class="w-full max-w-4xl bg-white rounded-2xl shadow-xl grid md:grid-cols-2 overflow-hidden">
+        <!-- Column 1: Form -->
+        <div class="p-8 md:p-12 flex flex-col justify-center">
+            <div>
+                <h1 class="text-3xl font-bold text-indigo-600 mb-2">Welcome Back</h1>
+                <p class="text-gray-500 mb-8">Please log in to manage your records.</p>
+            </div>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <input type="text" id="username" class="form-input" value="admin" required>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="password" class="form-input" value="password" required>
+                </div>
+                <button type="submit" class="w-full btn btn-primary">
+                    Login
+                </button>
+            </form>
+        </div>
+        <!-- Column 2: Image -->
+        <div class="hidden md:flex items-center justify-center bg-indigo-50 p-8">
+            <img src="C:\Mini project\information_5742461.png" alt="Secure Data Illustration" class="rounded-lg object-cover">
+        </div>
+    </div>
+    
+    <main id="appSection" class="hidden w-full max-w-6xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <header class="bg-indigo-600 text-white p-6 flex justify-between items-center">
+                <h1 class="text-2xl font-bold">Dashboard</h1>
+                <button id="logoutBtn" class="bg-indigo-700 hover:bg-indigo-800 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex items-center gap-2">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-4">
+                <nav class="md:col-span-1 p-6 bg-gray-50 border-r border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-700 mb-4">Menu</h2>
+                    <ul class="space-y-2">
+                        <li><button data-target="add" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition-colors flex items-center gap-3"><i class="fas fa-user-plus w-5 text-center"></i> Add Person</button></li>
+                        <li><button data-target="view" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition-colors flex items-center gap-3"><i class="fas fa-users w-5 text-center"></i> View Persons</button></li>
+                        <li><button data-target="update" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition-colors flex items-center gap-3"><i class="fas fa-user-edit w-5 text-center"></i> Update Person</button></li>
+                        <li><button data-target="delete" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition-colors flex items-center gap-3"><i class="fas fa-user-minus w-5 text-center"></i> Delete Person</button></li>
+                    </ul>
+                </nav>
+                <div class="md:col-span-3 p-6 md:p-8">
+                    <section id="add" class="section">
+                        <div class="section-content bg-indigo-50 rounded-xl p-6">
+                            <h2 class="text-2xl font-bold text-indigo-800 mb-6 border-b border-indigo-200 pb-4">Add New Person</h2>
+                            <form id="addPersonForm" class="space-y-4 mt-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="addFirstName" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                                        <input id="addFirstName" class="form-input" type="text" name="firstName" placeholder="e.g., John" required>
+                                    </div>
+                                    <div>
+                                        <label for="addLastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                                        <input id="addLastName" class="form-input" type="text" name="lastName" placeholder="e.g., Doe" required>
+                                    </div>
+                                    <div>
+                                        <label for="addEmail" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                        <input id="addEmail" class="form-input" type="email" name="email" placeholder="e.g., john.doe@example.com" required>
+                                    </div>
+                                    <div>
+                                        <label for="addPhone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                        <input id="addPhone" class="form-input" type="tel" name="phone" placeholder="e.g., +1 234 567 890" required>
+                                    </div>
+                                    <div>
+                                        <label for="addGender" class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                                        <select id="addGender" name="gender" class="form-input" required>
+                                            <option value="" disabled selected>Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="addEducation" class="block text-sm font-medium text-gray-700 mb-1">Highest Education</label>
+                                        <input id="addEducation" class="form-input" type="text" name="education" placeholder="e.g., Bachelor's Degree" required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="addJob" class="block text-sm font-medium text-gray-700 mb-1">Job / Occupation</label>
+                                    <input id="addJob" class="form-input" type="text" name="job" placeholder="e.g., Software Engineer" required>
+                                </div>
+                                <div>
+                                    <label for="addFamily" class="block text-sm font-medium text-gray-700 mb-1">Family Details</label>
+                                    <textarea id="addFamily" class="form-input" name="family" placeholder="e.g., Married with 2 children" rows="2" required></textarea>
+                                </div>
+                                <div>
+                                    <label for="addAddress" class="block text-sm font-medium text-gray-700 mb-1">Full Address</label>
+                                    <textarea id="addAddress" class="form-input" name="address" placeholder="e.g., 123 Main St, Anytown, USA" rows="2" required></textarea>
+                                </div>
+                                <div class="pt-4 flex justify-end">
+                                    <button type="submit" class="btn btn-primary">Add Person</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                    <section id="view" class="section">
+                        <div class="section-content">
+                             <h2 class="text-2xl font-bold text-gray-800 mb-6">All Persons</h2>
+                             <div id="personList" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                             </div>
+                        </div>
+                    </section>
+                    <section id="update" class="section">
+                        <div class="section-content">
+                             <h2 class="text-2xl font-bold text-gray-800 mb-6">Update Person Details</h2>
+                             <div id="updateSearchContainer">
+                                 <label class="block text-sm font-medium text-gray-700 mb-1">Search by Person ID</label>
+                                 <div class="flex gap-2">
+                                     <input type="text" id="updateSearchId" class="form-input" placeholder="Enter Person ID...">
+                                     <button id="searchUpdateBtn" class="btn btn-secondary">Search</button>
+                                 </div>
+                             </div>
+                             <form id="updatePersonForm" class="hidden mt-6 space-y-4">
+                                 <input type="hidden" name="id">
+                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                     <div>
+                                         <label for="updateFirstName" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                                         <input id="updateFirstName" class="form-input" type="text" name="firstName" required>
+                                     </div>
+                                     <div>
+                                         <label for="updateLastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                                         <input id="updateLastName" class="form-input" type="text" name="lastName" required>
+                                     </div>
+                                     <div>
+                                         <label for="updateEmail" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                         <input id="updateEmail" class="form-input" type="email" name="email" required>
+                                     </div>
+                                     <div>
+                                         <label for="updatePhone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                         <input id="updatePhone" class="form-input" type="tel" name="phone" required>
+                                     </div>
+                                     <div>
+                                         <label for="updateGender" class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                                         <select id="updateGender" name="gender" class="form-input" required>
+                                             <option value="" disabled>Select Gender</option>
+                                             <option value="Male">Male</option>
+                                             <option value="Female">Female</option>
+                                         </select>
+                                     </div>
+                                     <div>
+                                         <label for="updateEducation" class="block text-sm font-medium text-gray-700 mb-1">Highest Education</label>
+                                         <input id="updateEducation" class="form-input" type="text" name="education" required>
+                                     </div>
+                                 </div>
+                                 <div>
+                                     <label for="updateJob" class="block text-sm font-medium text-gray-700 mb-1">Job / Occupation</label>
+                                     <input id="updateJob" class="form-input" type="text" name="job" required>
+                                 </div>
+                                 <div>
+                                     <label for="updateFamily" class="block text-sm font-medium text-gray-700 mb-1">Family Details</label>
+                                     <textarea id="updateFamily" class="form-input" name="family" rows="2" required></textarea>
+                                 </div>
+                                 <div>
+                                     <label for="updateAddress" class="block text-sm font-medium text-gray-700 mb-1">Full Address</label>
+                                     <textarea id="updateAddress" class="form-input" name="address" rows="2" required></textarea>
+                                 </div>
+                                 <div class="pt-4 flex justify-end">
+                                     <button type="submit" class="btn btn-primary">Update Details</button>
+                                 </div>
+                             </form>
+                            <div id="updateResult" class="mt-4"></div>
+                        </div>
+                    </section>
+                    <section id="delete" class="section">
+                        <div class="section-content">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">Delete Person</h2>
+                             <div id="deleteSearchContainer">
+                                 <label class="block text-sm font-medium text-gray-700 mb-1">Search by Person ID</to_delete</label>
+                                 <div class="flex gap-2">
+                                     <input type="text" id="deleteSearchId" class="form-input" placeholder="Enter Person ID...">
+                                     <button id="searchDeleteBtn" class="btn btn-secondary">Search</button>
+                                 </div>
+                             </div>
+                            <div id="deleteResult" class="mt-4"></div>
+                            <div id="deleteConfirmation" class="hidden mt-4 p-4 border border-red-200 bg-red-50 rounded-lg">
+                                 <p class="font-semibold text-red-800">Are you sure you want to delete this person?</p>
+                                 <p id="personToDeleteDetails" class="text-sm text-gray-600 my-2"></p>
+                                 <button id="confirmDeleteBtn" class="btn btn-danger">Yes, Delete</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white py-2 px-5 rounded-lg shadow-xl opacity-0 transform translate-y-10 transition-all duration-300">
+        <p id="toastMessage"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const API_URL = 'http://localhost:3000/api/persons';
+
+            const loginSection = document.getElementById('loginSection');
+            const appSection = document.getElementById('appSection');
+            const loginForm = document.getElementById('loginForm');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.section');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            const addPersonForm = document.getElementById('addPersonForm');
+            const personList = document.getElementById('personList');
+            
+            const updateSearchIdInput = document.getElementById('updateSearchId');
+            const searchUpdateBtn = document.getElementById('searchUpdateBtn');
+            const updatePersonForm = document.getElementById('updatePersonForm');
+            const updateResult = document.getElementById('updateResult');
+            
+            const deleteSearchIdInput = document.getElementById('deleteSearchId');
+            const searchDeleteBtn = document.getElementById('searchDeleteBtn');
+            const deleteResult = document.getElementById('deleteResult');
+            const deleteConfirmation = document.getElementById('deleteConfirmation');
+            const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+            let persons = []; 
+            let personToUpdateId = null;
+            let personToDeleteId = null;
+            
+            const generatePersonId = () => `PID-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+            
+            const showToast = (message, isError = false) => {
+                toastMessage.textContent = message;
+                toast.classList.toggle('bg-red-500', isError);
+                toast.classList.toggle('bg-green-500', !isError);
+                toast.classList.remove('opacity-0', 'translate-y-10');
+                
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-10');
+                }, 3000);
+            };
+
+            const switchSection = (targetId) => {
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                const activeSection = document.getElementById(targetId);
+                if (activeSection) {
+                    activeSection.classList.add('active');
+                }
+                
+                if (targetId === 'view') {
+                    fetchPersons();
+                }
+                updatePersonForm.classList.add('hidden');
+                updateResult.innerHTML = '';
+                deleteResult.innerHTML = '';
+                deleteConfirmation.classList.add('hidden');
+            };
+
+            const fetchPersons = async () => {
+                try {
+                    const response = await fetch(API_URL);
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    persons = await response.json();
+                    renderPersonList();
+                } catch (error) {
+                    console.error('Failed to fetch persons:', error);
+                    showToast('Error: Could not fetch data from server.', true);
+                    personList.innerHTML = `<p class="text-red-500 lg:col-span-2">Could not connect to the server. Please ensure the backend server is running and try again.</p>`;
+                }
+            };
+
+            const handleLogin = (e) => {
+                e.preventDefault();
+                loginSection.classList.add('hidden');
+                appSection.classList.remove('hidden');
+                switchSection('add'); 
+            };
+
+            const handleLogout = () => {
+                loginSection.classList.remove('hidden');
+                appSection.classList.add('hidden');
+            };
+
+            const handleAddPerson = async (e) => {
+                e.preventDefault();
+                const formData = new FormData(addPersonForm);
+                const newPerson = {
+                    id: generatePersonId(),
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    gender: formData.get('gender'),
+                    education: formData.get('education'),
+                    job: formData.get('job'),
+                    family: formData.get('family'),
+                    address: formData.get('address'),
+                };
+                
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(newPerson)
+                    });
+                    if (!response.ok) throw new Error('Failed to add person');
+                    
+                    showToast('Person added successfully!');
+                    addPersonForm.reset();
+                } catch (error) {
+                    console.error('Add person error:', error);
+                    showToast('Error: Could not add person.', true);
+                }
+            };
+            
+            const renderPersonList = () => {
+                personList.innerHTML = '';
+                if (persons.length === 0) {
+                    personList.innerHTML = `<p class="text-gray-500 lg:col-span-2">No persons found. Add one or check if the server is running.</p>`;
+                    return;
+                }
+                persons.forEach(person => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-gray-50 p-4 rounded-lg border border-gray-200 shadow-sm';
+                    card.innerHTML = `
+                        <h3 class="font-bold text-lg text-indigo-700">${person.firstName} ${person.lastName}</h3>
+                        <p class="text-sm text-gray-500 font-mono bg-gray-200 px-2 py-1 rounded inline-block my-2">${person.id}</p>
+                        <div class="text-sm space-y-2 mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
+                            <p class="flex items-start"><i class="fas fa-envelope text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.email}</span></p>
+                            <p class="flex items-start"><i class="fas fa-phone text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.phone}</span></p>
+                            <p class="flex items-start"><i class="fas fa-venus-mars text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.gender}</span></p>
+                            <p class="flex items-start"><i class="fas fa-briefcase text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.job}</span></p>
+                            <p class="sm:col-span-2 flex items-start"><i class="fas fa-graduation-cap text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.education}</span></p>
+                            <p class="sm:col-span-2 flex items-start"><i class="fas fa-users text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.family}</span></p>
+                            <p class="sm:col-span-2 flex items-start"><i class="fas fa-map-marker-alt text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.address}</span></p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200 text-right">
+                            <button class="download-btn btn btn-secondary text-sm !py-1 !px-3" data-person-id="${person.id}">
+                                <i class="fas fa-download mr-1"></i> Download PDF
+                            </button>
+                        </div>
+                    `;
+                    personList.appendChild(card);
+                });
+            };
+            
+            const handleDownloadPerson = (personId) => {
+                const person = persons.find(p => p.id === personId);
+                if (!person) return;
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                doc.setFontSize(18);
+                doc.text('Personal Information Details', 14, 22);
+                doc.setFontSize(11);
+                doc.setTextColor(100);
+
+                let y = 40;
+                const lineHeight = 7;
+                const leftMargin = 14;
+                const valueMargin = leftMargin + 35;
+
+                const addDetail = (label, value) => {
+                    if (y > 280) { // Add new page if content overflows
+                        doc.addPage();
+                        y = 20;
+                    }
+                    doc.setFont('helvetica', 'bold');
+                    doc.text(`${label}:`, leftMargin, y);
+                    doc.setFont('helvetica', 'normal');
+                    
+                    const splitValue = doc.splitTextToSize(value || '-', 150);
+                    doc.text(splitValue, valueMargin, y);
+                    y += (splitValue.length * lineHeight);
+                };
+                
+                addDetail('ID', person.id);
+                addDetail('Name', `${person.firstName} ${person.lastName}`);
+                addDetail('Email', person.email);
+                addDetail('Phone', person.phone);
+                addDetail('Gender', person.gender);
+                addDetail('Job', person.job);
+                addDetail('Education', person.education);
+                addDetail('Family Details', person.family);
+                addDetail('Address', person.address);
+                
+                doc.save(`${person.firstName}_${person.lastName}_Details.pdf`);
+                showToast('PDF downloaded successfully!');
+            };
+
+            const handleSearchForUpdate = () => {
+                const id = updateSearchIdInput.value.trim();
+                if (!id) return;
+                
+                const person = persons.find(p => p.id === id);
+                updatePersonForm.classList.add('hidden');
+                updateResult.innerHTML = '';
+                
+                if (person) {
+                    personToUpdateId = person.id;
+                    updatePersonForm.elements.id.value = person.id;
+                    updatePersonForm.elements.firstName.value = person.firstName;
+                    updatePersonForm.elements.lastName.value = person.lastName;
+                    updatePersonForm.elements.email.value = person.email;
+                    updatePersonForm.elements.phone.value = person.phone;
+                    updatePersonForm.elements.gender.value = person.gender;
+                    updatePersonForm.elements.education.value = person.education;
+                    updatePersonForm.elements.job.value = person.job;
+                    updatePersonForm.elements.family.value = person.family;
+                    updatePersonForm.elements.address.value = person.address;
+                    updatePersonForm.classList.remove('hidden');
+                } else {
+                    updateResult.innerHTML = `<p class="text-red-500">No person found with ID: ${id}. Please View Persons to refresh the list.</p>`;
+                }
+            };
+            
+            const handleUpdatePerson = async (e) => {
+                e.preventDefault();
+                const formData = new FormData(updatePersonForm);
+                const updatedPerson = {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    gender: formData.get('gender'),
+                    education: formData.get('education'),
+                    job: formData.get('job'),
+                    family: formData.get('family'),
+                    address: formData.get('address'),
+                };
+                
+                try {
+                     const response = await fetch(`${API_URL}/${personToUpdateId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updatedPerson)
+                    });
+                    if (!response.ok) throw new Error('Failed to update person');
+
+                    showToast('Person details updated successfully!');
+                    updatePersonForm.reset();
+                    updatePersonForm.classList.add('hidden');
+                    updateSearchIdInput.value = '';
+                    fetchPersons(); 
+                } catch(error) {
+                    console.error('Update person error:', error);
+                    showToast('Error: Could not update person.', true);
+                }
+            };
+            
+            const handleSearchForDelete = () => {
+                const id = deleteSearchIdInput.value.trim();
+                if (!id) return;
+
+                const person = persons.find(p => p.id === id);
+                deleteResult.innerHTML = '';
+                deleteConfirmation.classList.add('hidden');
+
+                if (person) {
+                    personToDeleteId = person.id;
+                    document.getElementById('personToDeleteDetails').innerHTML = `
+                        <strong>Name:</strong> ${person.firstName} ${person.lastName}<br>
+                        <strong>ID:</strong> ${person.id}
+                    `;
+                    deleteConfirmation.classList.remove('hidden');
+                } else {
+                    deleteResult.innerHTML = `<p class="text-red-500">No person found with ID: ${id}. Please View Persons to refresh the list.</p>`;
+                }
+            };
+
+            const handleConfirmDelete = async () => {
+                try {
+                    const response = await fetch(`${API_URL}/${personToDeleteId}`, {
+                        method: 'DELETE'
+                    });
+                    if (!response.ok) throw new Error('Failed to delete person');
+
+                    showToast('Person deleted successfully!');
+                    deleteConfirmation.classList.add('hidden');
+                    deleteSearchIdInput.value = '';
+                    personToDeleteId = null;
+                    fetchPersons(); 
+                } catch(error) {
+                    console.error('Delete person error:', error);
+                    showToast('Error: Could not delete person.', true);
+                }
+            };
+            
+            loginForm.addEventListener('submit', handleLogin);
+            logoutBtn.addEventListener('click', handleLogout);
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', () => switchSection(btn.dataset.target));
+            });
+            addPersonForm.addEventListener('submit', handleAddPerson);
+            searchUpdateBtn.addEventListener('click', handleSearchForUpdate);
+            updatePersonForm.addEventListener('submit', handleUpdatePerson);
+            searchDeleteBtn.addEventListener('click', handleSearchForDelete);
+            confirmDeleteBtn.addEventListener('click', handleConfirmDelete);
+
+            personList.addEventListener('click', (e) => {
+                const downloadBtn = e.target.closest('.download-btn');
+                if (downloadBtn) {
+                    const personId = downloadBtn.dataset.personId;
+                    handleDownloadPerson(personId);
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
