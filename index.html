@@ -31,6 +31,10 @@
         .form-input {
             @apply w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all;
         }
+        /* Custom style for file input */
+        .file-input-style {
+            @apply block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100;
+        }
         .btn {
             @apply px-6 py-2 rounded-lg font-semibold text-white transition-transform transform hover:scale-105 shadow-md;
         }
@@ -46,9 +50,8 @@
     </style>
 </head>
 <body class="bg-gradient-to-br from-gray-50 to-indigo-100 text-gray-800 min-h-screen flex items-center justify-center p-4">
-    <!-- Login Section - Redesigned with a two-column layout -->
+    <!-- Login Section -->
     <div id="loginSection" class="w-full max-w-4xl bg-white rounded-2xl shadow-xl grid md:grid-cols-2 overflow-hidden">
-        <!-- Column 1: Form -->
         <div class="p-8 md:p-12 flex flex-col justify-center">
             <div>
                 <h1 class="text-3xl font-bold text-indigo-600 mb-2">Welcome Back</h1>
@@ -68,7 +71,6 @@
                 </button>
             </form>
         </div>
-        <!-- Column 2: Image -->
         <div class="hidden md:flex items-center justify-center bg-indigo-50 p-8">
             <img src="C:\Mini project\information_5742461.png" alt="Secure Data Illustration" class="rounded-lg object-cover">
         </div>
@@ -101,44 +103,84 @@
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
                                         <label for="addFirstName" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
-                                        <input id="addFirstName" class="form-input" type="text" name="firstName" placeholder="e.g., John" required>
+                                        <input id="addFirstName" class="form-input" type="text" name="firstName" placeholder="e.g., John">
                                     </div>
                                     <div>
                                         <label for="addLastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-                                        <input id="addLastName" class="form-input" type="text" name="lastName" placeholder="e.g., Doe" required>
+                                        <input id="addLastName" class="form-input" type="text" name="lastName" placeholder="e.g., Doe">
                                     </div>
                                     <div>
                                         <label for="addEmail" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                                        <input id="addEmail" class="form-input" type="email" name="email" placeholder="e.g., john.doe@example.com" required>
+                                        <input id="addEmail" class="form-input" type="email" name="email" placeholder="e.g., john.doe@example.com">
                                     </div>
                                     <div>
                                         <label for="addPhone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-                                        <input id="addPhone" class="form-input" type="tel" name="phone" placeholder="e.g., +1 234 567 890" required>
+                                        <input id="addPhone" class="form-input" type="tel" name="phone" placeholder="e.g., +1 234 567 890">
+                                    </div>
+                                     <div>
+                                        <label for="addDateOfBirth" class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                                        <input id="addDateOfBirth" class="form-input" type="date" name="dateOfBirth">
                                     </div>
                                     <div>
                                         <label for="addGender" class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
-                                        <select id="addGender" name="gender" class="form-input" required>
+                                        <select id="addGender" name="gender" class="form-input">
                                             <option value="" disabled selected>Select Gender</option>
                                             <option value="Male">Male</option>
                                             <option value="Female">Female</option>
                                         </select>
                                     </div>
                                     <div>
-                                        <label for="addEducation" class="block text-sm font-medium text-gray-700 mb-1">Highest Education</label>
-                                        <input id="addEducation" class="form-input" type="text" name="education" placeholder="e.g., Bachelor's Degree" required>
+                                        <label for="addNationality" class="block text-sm font-medium text-gray-700 mb-1">Nationality</label>
+                                        <input id="addNationality" class="form-input" type="text" name="nationality" placeholder="e.g., American">
+                                    </div>
+                                     <div>
+                                        <label for="addMaritalStatus" class="block text-sm font-medium text-gray-700 mb-1">Marital Status</label>
+                                        <select id="addMaritalStatus" name="maritalStatus" class="form-input">
+                                            <option value="" disabled selected>Select Status</option>
+                                            <option value="Single">Single</option>
+                                            <option value="Married">Married</option>
+                                            <option value="Divorced">Divorced</option>
+                                            <option value="Widowed">Widowed</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="addJob" class="block text-sm font-medium text-gray-700 mb-1">Job / Occupation</label>
+                                        <input id="addJob" class="form-input" type="text" name="job" placeholder="e.g., Software Engineer">
+                                    </div>
+                                    <div>
+                                        <label for="addCompanyName" class="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
+                                        <input id="addCompanyName" class="form-input" type="text" name="companyName" placeholder="e.g., Google Inc.">
+                                    </div>
+                                     <div>
+                                        <label for="addEmploymentStatus" class="block text-sm font-medium text-gray-700 mb-1">Employment Status</label>
+                                        <select id="addEmploymentStatus" name="employmentStatus" class="form-input">
+                                            <option value="" disabled selected>Select Status</option>
+                                            <option value="Full-time">Full-time</option>
+                                            <option value="Part-time">Part-time</option>
+                                            <option value="Self-employed">Self-employed</option>
+                                            <option value="Student">Student</option>
+                                            <option value="Unemployed">Unemployed</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="addNationalId" class="block text-sm font-medium text-gray-700 mb-1">National ID Number</label>
+                                        <input id="addNationalId" class="form-input" type="text" name="nationalId" placeholder="e.g., 1234 5678 9012">
                                     </div>
                                 </div>
                                 <div>
-                                    <label for="addJob" class="block text-sm font-medium text-gray-700 mb-1">Job / Occupation</label>
-                                    <input id="addJob" class="form-input" type="text" name="job" placeholder="e.g., Software Engineer" required>
+                                    <label for="addEducation" class="block text-sm font-medium text-gray-700 mb-1">Highest Education</label>
+                                    <input id="addEducation" class="form-input" type="text" name="education" placeholder="e.g., Bachelor's Degree">
                                 </div>
                                 <div>
-                                    <label for="addFamily" class="block text-sm font-medium text-gray-700 mb-1">Family Details</label>
-                                    <textarea id="addFamily" class="form-input" name="family" placeholder="e.g., Married with 2 children" rows="2" required></textarea>
+                                    <label for="addAddress" class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                                    <textarea id="addAddress" class="form-input" name="address" placeholder="e.g., 123 Main St, Anytown, USA" rows="2"></textarea>
                                 </div>
                                 <div>
-                                    <label for="addAddress" class="block text-sm font-medium text-gray-700 mb-1">Full Address</label>
-                                    <textarea id="addAddress" class="form-input" name="address" placeholder="e.g., 123 Main St, Anytown, USA" rows="2" required></textarea>
+                                    <label for="addProfilePicture" class="block text-sm font-medium text-gray-700 mb-1">Profile Picture</label>
+                                    <div class="flex items-center gap-4">
+                                        <img id="addProfilePicturePreview" src="https://placehold.co/100x100/e0e7ff/6366f1?text=Preview" alt="Image Preview" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md">
+                                        <input id="addProfilePicture" class="file-input-style flex-grow" type="file" name="profilePicture" accept="image/jpeg, image/png">
+                                    </div>
                                 </div>
                                 <div class="pt-4 flex justify-end">
                                     <button type="submit" class="btn btn-primary">Add Person</button>
@@ -149,7 +191,7 @@
                     <section id="view" class="section">
                         <div class="section-content">
                              <h2 class="text-2xl font-bold text-gray-800 mb-6">All Persons</h2>
-                             <div id="personList" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                             <div id="personList" class="grid grid-cols-1 lg:grid-cols-1 gap-6">
                              </div>
                         </div>
                     </section>
@@ -168,45 +210,85 @@
                                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                      <div>
                                          <label for="updateFirstName" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
-                                         <input id="updateFirstName" class="form-input" type="text" name="firstName" required>
+                                         <input id="updateFirstName" class="form-input" type="text" name="firstName">
                                      </div>
                                      <div>
                                          <label for="updateLastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-                                         <input id="updateLastName" class="form-input" type="text" name="lastName" required>
+                                         <input id="updateLastName" class="form-input" type="text" name="lastName">
                                      </div>
                                      <div>
                                          <label for="updateEmail" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                                         <input id="updateEmail" class="form-input" type="email" name="email" required>
+                                         <input id="updateEmail" class="form-input" type="email" name="email">
                                      </div>
                                      <div>
                                          <label for="updatePhone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-                                         <input id="updatePhone" class="form-input" type="tel" name="phone" required>
+                                         <input id="updatePhone" class="form-input" type="tel" name="phone">
                                      </div>
                                      <div>
+                                        <label for="updateDateOfBirth" class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                                        <input id="updateDateOfBirth" class="form-input" type="date" name="dateOfBirth">
+                                    </div>
+                                     <div>
                                          <label for="updateGender" class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
-                                         <select id="updateGender" name="gender" class="form-input" required>
+                                         <select id="updateGender" name="gender" class="form-input">
                                              <option value="" disabled>Select Gender</option>
                                              <option value="Male">Male</option>
                                              <option value="Female">Female</option>
                                          </select>
                                      </div>
+                                      <div>
+                                        <label for="updateNationality" class="block text-sm font-medium text-gray-700 mb-1">Nationality</label>
+                                        <input id="updateNationality" class="form-input" type="text" name="nationality">
+                                    </div>
                                      <div>
-                                         <label for="updateEducation" class="block text-sm font-medium text-gray-700 mb-1">Highest Education</label>
-                                         <input id="updateEducation" class="form-input" type="text" name="education" required>
-                                     </div>
+                                        <label for="updateMaritalStatus" class="block text-sm font-medium text-gray-700 mb-1">Marital Status</label>
+                                        <select id="updateMaritalStatus" name="maritalStatus" class="form-input">
+                                            <option value="" disabled>Select Status</option>
+                                            <option value="Single">Single</option>
+                                            <option value="Married">Married</option>
+                                            <option value="Divorced">Divorced</option>
+                                            <option value="Widowed">Widowed</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="updateJob" class="block text-sm font-medium text-gray-700 mb-1">Job / Occupation</label>
+                                        <input id="updateJob" class="form-input" type="text" name="job">
+                                    </div>
+                                    <div>
+                                        <label for="updateCompanyName" class="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
+                                        <input id="updateCompanyName" class="form-input" type="text" name="companyName">
+                                    </div>
+                                     <div>
+                                        <label for="updateEmploymentStatus" class="block text-sm font-medium text-gray-700 mb-1">Employment Status</label>
+                                        <select id="updateEmploymentStatus" name="employmentStatus" class="form-input">
+                                            <option value="" disabled>Select Status</option>
+                                            <option value="Full-time">Full-time</option>
+                                            <option value="Part-time">Part-time</option>
+                                            <option value="Self-employed">Self-employed</option>
+                                            <option value="Student">Student</option>
+                                            <option value="Unemployed">Unemployed</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="updateNationalId" class="block text-sm font-medium text-gray-700 mb-1">National ID Number</label>
+                                        <input id="updateNationalId" class="form-input" type="text" name="nationalId">
+                                    </div>
                                  </div>
                                  <div>
-                                     <label for="updateJob" class="block text-sm font-medium text-gray-700 mb-1">Job / Occupation</label>
-                                     <input id="updateJob" class="form-input" type="text" name="job" required>
+                                     <label for="updateEducation" class="block text-sm font-medium text-gray-700 mb-1">Highest Education</label>
+                                     <input id="updateEducation" class="form-input" type="text" name="education">
                                  </div>
                                  <div>
-                                     <label for="updateFamily" class="block text-sm font-medium text-gray-700 mb-1">Family Details</label>
-                                     <textarea id="updateFamily" class="form-input" name="family" rows="2" required></textarea>
+                                     <label for="updateAddress" class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                                     <textarea id="updateAddress" class="form-input" name="address" rows="2"></textarea>
                                  </div>
                                  <div>
-                                     <label for="updateAddress" class="block text-sm font-medium text-gray-700 mb-1">Full Address</label>
-                                     <textarea id="updateAddress" class="form-input" name="address" rows="2" required></textarea>
-                                 </div>
+                                    <label for="updateProfilePicture" class="block text-sm font-medium text-gray-700 mb-1">Upload New Profile Picture (Optional)</label>
+                                    <div class="flex items-center gap-4">
+                                        <img id="updateProfilePicturePreview" src="https://placehold.co/100x100/e0e7ff/6366f1?text=Preview" alt="Image Preview" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md">
+                                        <input id="updateProfilePicture" class="file-input-style flex-grow" type="file" name="profilePicture" accept="image/jpeg, image/png">
+                                    </div>
+                                </div>
                                  <div class="pt-4 flex justify-end">
                                      <button type="submit" class="btn btn-primary">Update Details</button>
                                  </div>
@@ -243,6 +325,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const API_URL = 'http://localhost:3000/api/persons';
+            const UPLOADS_URL = 'http://localhost:3000/uploads/';
 
             const loginSection = document.getElementById('loginSection');
             const appSection = document.getElementById('appSection');
@@ -255,11 +338,15 @@
 
             const addPersonForm = document.getElementById('addPersonForm');
             const personList = document.getElementById('personList');
+            const addProfilePictureInput = document.getElementById('addProfilePicture');
+            const addProfilePicturePreview = document.getElementById('addProfilePicturePreview');
             
             const updateSearchIdInput = document.getElementById('updateSearchId');
             const searchUpdateBtn = document.getElementById('searchUpdateBtn');
             const updatePersonForm = document.getElementById('updatePersonForm');
             const updateResult = document.getElementById('updateResult');
+            const updateProfilePictureInput = document.getElementById('updateProfilePicture');
+            const updateProfilePicturePreview = document.getElementById('updateProfilePicturePreview');
             
             const deleteSearchIdInput = document.getElementById('deleteSearchId');
             const searchDeleteBtn = document.getElementById('searchDeleteBtn');
@@ -330,108 +417,184 @@
             const handleAddPerson = async (e) => {
                 e.preventDefault();
                 const formData = new FormData(addPersonForm);
-                const newPerson = {
-                    id: generatePersonId(),
-                    firstName: formData.get('firstName'),
-                    lastName: formData.get('lastName'),
-                    email: formData.get('email'),
-                    phone: formData.get('phone'),
-                    gender: formData.get('gender'),
-                    education: formData.get('education'),
-                    job: formData.get('job'),
-                    family: formData.get('family'),
-                    address: formData.get('address'),
-                };
+                formData.append('id', generatePersonId());
                 
                 try {
                     const response = await fetch(API_URL, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(newPerson)
+                        body: formData 
                     });
-                    if (!response.ok) throw new Error('Failed to add person');
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to add person');
+                    }
                     
                     showToast('Person added successfully!');
                     addPersonForm.reset();
+                    addProfilePicturePreview.src = 'https://placehold.co/100x100/e0e7ff/6366f1?text=Preview';
                 } catch (error) {
                     console.error('Add person error:', error);
-                    showToast('Error: Could not add person.', true);
+                    showToast(`Error: ${error.message}`, true);
                 }
             };
             
             const renderPersonList = () => {
                 personList.innerHTML = '';
                 if (persons.length === 0) {
-                    personList.innerHTML = `<p class="text-gray-500 lg:col-span-2">No persons found. Add one or check if the server is running.</p>`;
+                    personList.innerHTML = `<p class="text-gray-500 lg:col-span-1">No persons found. Add one or check if the server is running.</p>`;
                     return;
                 }
                 persons.forEach(person => {
                     const card = document.createElement('div');
-                    card.className = 'bg-gray-50 p-4 rounded-lg border border-gray-200 shadow-sm';
+                    card.className = 'bg-gray-50 p-4 rounded-lg border border-gray-200 shadow-sm flex gap-4 items-start';
+                    
+                    const dob = person.dateOfBirth ? new Date(person.dateOfBirth).toLocaleDateString() : 'N/A';
+                    
+                    const profileImg = person.profilePictureUrl 
+                        ? `${UPLOADS_URL}${person.profilePictureUrl}`
+                        : `https://placehold.co/100x100/e0e7ff/6366f1?text=${person.firstName ? person.firstName.charAt(0) : ''}${person.lastName ? person.lastName.charAt(0) : ''}`;
+
                     card.innerHTML = `
-                        <h3 class="font-bold text-lg text-indigo-700">${person.firstName} ${person.lastName}</h3>
-                        <p class="text-sm text-gray-500 font-mono bg-gray-200 px-2 py-1 rounded inline-block my-2">${person.id}</p>
-                        <div class="text-sm space-y-2 mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
-                            <p class="flex items-start"><i class="fas fa-envelope text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.email}</span></p>
-                            <p class="flex items-start"><i class="fas fa-phone text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.phone}</span></p>
-                            <p class="flex items-start"><i class="fas fa-venus-mars text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.gender}</span></p>
-                            <p class="flex items-start"><i class="fas fa-briefcase text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.job}</span></p>
-                            <p class="sm:col-span-2 flex items-start"><i class="fas fa-graduation-cap text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.education}</span></p>
-                            <p class="sm:col-span-2 flex items-start"><i class="fas fa-users text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.family}</span></p>
-                            <p class="sm:col-span-2 flex items-start"><i class="fas fa-map-marker-alt text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.address}</span></p>
+                        <div class="flex-shrink-0">
+                            <img src="${profileImg}" alt="Profile Picture" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/100x100/e0e7ff/6366f1?text=Img';">
                         </div>
-                        <div class="mt-4 pt-4 border-t border-gray-200 text-right">
-                            <button class="download-btn btn btn-secondary text-sm !py-1 !px-3" data-person-id="${person.id}">
-                                <i class="fas fa-download mr-1"></i> Download PDF
-                            </button>
+                        <div class="flex-grow">
+                            <h3 class="font-bold text-lg text-indigo-700">${person.firstName || ''} ${person.lastName || ''}</h3>
+                            <p class="text-sm text-gray-500 font-mono bg-gray-200 px-2 py-1 rounded inline-block my-2">${person.id}</p>
+                            <div class="text-sm space-y-2 mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
+                                <p class="flex items-start"><i class="fas fa-id-card text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.nationalId || 'N/A'}</span></p>
+                                <p class="flex items-start"><i class="fas fa-envelope text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.email || 'N/A'}</span></p>
+                                <p class="flex items-start"><i class="fas fa-phone text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.phone || 'N/A'}</span></p>
+                                <p class="flex items-start"><i class="fas fa-venus-mars text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.gender || 'N/A'}</span></p>
+                                <p class="flex items-start"><i class="fas fa-calendar-alt text-gray-400 w-5 mt-1"></i> <span class="ml-2">${dob}</span></p>
+                                <p class="flex items-start"><i class="fas fa-flag text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.nationality || 'N/A'}</span></p>
+                                <p class="flex items-start"><i class="fas fa-heart text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.maritalStatus || 'N/A'}</span></p>
+                                <p class="flex items-start"><i class="fas fa-graduation-cap text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.education || 'N/A'}</span></p>
+                                <p class="flex items-start"><i class="fas fa-briefcase text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.job || 'N/A'} at ${person.companyName || 'N/A'}</span></p>
+                                <p class="flex items-start"><i class="fas fa-info-circle text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.employmentStatus || 'N/A'}</span></p>
+                                <p class="sm:col-span-2 flex items-start"><i class="fas fa-map-marker-alt text-gray-400 w-5 mt-1"></i> <span class="ml-2">${person.address || 'N/A'}</span></p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-200 text-right">
+                                <button class="download-btn btn btn-secondary text-sm !py-1 !px-3" data-person-id="${person.id}">
+                                    <i class="fas fa-download mr-1"></i> Download PDF
+                                </button>
+                            </div>
                         </div>
                     `;
                     personList.appendChild(card);
                 });
             };
             
-            const handleDownloadPerson = (personId) => {
+            const handleDownloadPerson = async (personId) => {
                 const person = persons.find(p => p.id === personId);
                 if (!person) return;
 
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF();
 
-                doc.setFontSize(18);
-                doc.text('Personal Information Details', 14, 22);
-                doc.setFontSize(11);
-                doc.setTextColor(100);
-
-                let y = 40;
-                const lineHeight = 7;
-                const leftMargin = 14;
-                const valueMargin = leftMargin + 35;
-
-                const addDetail = (label, value) => {
-                    if (y > 280) { // Add new page if content overflows
-                        doc.addPage();
-                        y = 20;
+                let imgData = null;
+                if (person.profilePictureUrl) {
+                    try {
+                        const profileImgUrl = `${UPLOADS_URL}${person.profilePictureUrl}`;
+                        const response = await fetch(profileImgUrl);
+                        const blob = await response.blob();
+                        imgData = await new Promise((resolve, reject) => {
+                            const reader = new FileReader();
+                            reader.onloadend = () => resolve(reader.result);
+                            reader.onerror = reject;
+                            reader.readAsDataURL(blob);
+                        });
+                    } catch (error) {
+                        console.error("Could not load image for PDF:", error);
+                        showToast("Warning: Could not load profile picture for PDF.", true);
                     }
+                }
+
+                // Header
+                doc.setFontSize(22);
+                doc.setFont('helvetica', 'bold');
+                doc.text(`${person.firstName || ''} ${person.lastName || ''}`, 20, 30);
+
+                // Image
+                if (imgData) {
+                    const imgProps = doc.getImageProperties(imgData);
+                    const aspectRatio = imgProps.width / imgProps.height;
+                    let imgWidth = 35; // Reduced image width for better layout
+                    let imgHeight = 35; // Reduced image height for better layout
+                    if(aspectRatio > 1) { // wider than tall
+                        imgHeight = imgWidth / aspectRatio;
+                    } else { // taller than wide
+                        imgWidth = imgHeight * aspectRatio;
+                    }
+                    // Adjusted position to top-right
+                    doc.addImage(imgData, 'JPEG', 155, 15, imgWidth, imgHeight); 
+                }
+
+                // Sub-header (ID)
+                doc.setFontSize(12);
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(150);
+                doc.text(`ID: ${person.id}`, 20, 38);
+
+                // Line separator
+                doc.setLineWidth(0.5);
+                doc.line(20, 50, 190, 50);
+
+                doc.setTextColor(0);
+                doc.setFontSize(11);
+                
+                let y = 65;
+                const lineHeight = 7;
+                const leftColX = 20;
+                const rightColX = 110;
+                const valueMargin = 35;
+
+                const addDetail = (label, value, col, currentY) => {
+                    const xPos = col === 'left' ? leftColX : rightColX;
                     doc.setFont('helvetica', 'bold');
-                    doc.text(`${label}:`, leftMargin, y);
+                    doc.text(`${label}:`, xPos, currentY);
                     doc.setFont('helvetica', 'normal');
-                    
-                    const splitValue = doc.splitTextToSize(value || '-', 150);
-                    doc.text(splitValue, valueMargin, y);
-                    y += (splitValue.length * lineHeight);
+                    const splitValue = doc.splitTextToSize(String(value || '-'), 70);
+                    doc.text(splitValue, xPos + valueMargin, currentY);
+                    return currentY + (splitValue.length * 5) + (lineHeight - 5);
                 };
                 
-                addDetail('ID', person.id);
-                addDetail('Name', `${person.firstName} ${person.lastName}`);
-                addDetail('Email', person.email);
-                addDetail('Phone', person.phone);
-                addDetail('Gender', person.gender);
-                addDetail('Job', person.job);
-                addDetail('Education', person.education);
-                addDetail('Family Details', person.family);
-                addDetail('Address', person.address);
+                // --- Two Column Layout ---
+                doc.setFontSize(14);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Personal & Contact Info', leftColX, y - 8);
                 
-                doc.save(`${person.firstName}_${person.lastName}_Details.pdf`);
+                let leftY = y;
+                let rightY = y;
+                
+                leftY = addDetail('National ID', person.nationalId, 'left', leftY);
+                leftY = addDetail('Date of Birth', person.dateOfBirth ? new Date(person.dateOfBirth).toLocaleDateString() : 'N/A', 'left', leftY);
+                leftY = addDetail('Gender', person.gender, 'left', leftY);
+                leftY = addDetail('Nationality', person.nationality, 'left', leftY);
+                leftY = addDetail('Marital Status', person.maritalStatus, 'left', leftY);
+
+                rightY = addDetail('Email', person.email, 'right', rightY);
+                rightY = addDetail('Phone', person.phone, 'right', rightY);
+                rightY = addDetail('Address', person.address, 'right', rightY);
+
+                y = Math.max(leftY, rightY) + 5;
+                doc.setLineWidth(0.2);
+                doc.line(20, y, 190, y);
+                y += 10;
+                
+                doc.setFontSize(14);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Professional Details', leftColX, y - 5);
+
+                leftY = y + 5;
+                rightY = y + 5;
+
+                leftY = addDetail('Education', person.education, 'left', leftY);
+                leftY = addDetail('Job', person.job, 'left', leftY);
+                rightY = addDetail('Company', person.companyName, 'right', rightY);
+                rightY = addDetail('Employment', person.employmentStatus, 'right', rightY);
+
+                doc.save(`${person.firstName || 'Person'}_${person.lastName || 'Details'}.pdf`);
                 showToast('PDF downloaded successfully!');
             };
 
@@ -446,15 +609,26 @@
                 if (person) {
                     personToUpdateId = person.id;
                     updatePersonForm.elements.id.value = person.id;
-                    updatePersonForm.elements.firstName.value = person.firstName;
-                    updatePersonForm.elements.lastName.value = person.lastName;
-                    updatePersonForm.elements.email.value = person.email;
-                    updatePersonForm.elements.phone.value = person.phone;
-                    updatePersonForm.elements.gender.value = person.gender;
-                    updatePersonForm.elements.education.value = person.education;
-                    updatePersonForm.elements.job.value = person.job;
-                    updatePersonForm.elements.family.value = person.family;
-                    updatePersonForm.elements.address.value = person.address;
+                    updatePersonForm.elements.firstName.value = person.firstName || '';
+                    updatePersonForm.elements.lastName.value = person.lastName || '';
+                    updatePersonForm.elements.email.value = person.email || '';
+                    updatePersonForm.elements.phone.value = person.phone || '';
+                    updatePersonForm.elements.dateOfBirth.value = person.dateOfBirth ? new Date(person.dateOfBirth).toISOString().split('T')[0] : '';
+                    updatePersonForm.elements.gender.value = person.gender || '';
+                    updatePersonForm.elements.nationality.value = person.nationality || '';
+                    updatePersonForm.elements.maritalStatus.value = person.maritalStatus || '';
+                    updatePersonForm.elements.education.value = person.education || '';
+                    updatePersonForm.elements.job.value = person.job || '';
+                    updatePersonForm.elements.companyName.value = person.companyName || '';
+                    updatePersonForm.elements.employmentStatus.value = person.employmentStatus || '';
+                    updatePersonForm.elements.nationalId.value = person.nationalId || '';
+                    
+                    const currentProfileImg = person.profilePictureUrl
+                        ? `${UPLOADS_URL}${person.profilePictureUrl}`
+                        : 'https://placehold.co/100x100/e0e7ff/6366f1?text=Preview';
+                    updateProfilePicturePreview.src = currentProfileImg;
+
+                    updatePersonForm.elements.address.value = person.address || '';
                     updatePersonForm.classList.remove('hidden');
                 } else {
                     updateResult.innerHTML = `<p class="text-red-500">No person found with ID: ${id}. Please View Persons to refresh the list.</p>`;
@@ -464,34 +638,26 @@
             const handleUpdatePerson = async (e) => {
                 e.preventDefault();
                 const formData = new FormData(updatePersonForm);
-                const updatedPerson = {
-                    firstName: formData.get('firstName'),
-                    lastName: formData.get('lastName'),
-                    email: formData.get('email'),
-                    phone: formData.get('phone'),
-                    gender: formData.get('gender'),
-                    education: formData.get('education'),
-                    job: formData.get('job'),
-                    family: formData.get('family'),
-                    address: formData.get('address'),
-                };
                 
                 try {
                      const response = await fetch(`${API_URL}/${personToUpdateId}`, {
                         method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(updatedPerson)
+                        body: formData
                     });
-                    if (!response.ok) throw new Error('Failed to update person');
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to update person');
+                    }
 
                     showToast('Person details updated successfully!');
                     updatePersonForm.reset();
+                    updateProfilePicturePreview.src = 'https://placehold.co/100x100/e0e7ff/6366f1?text=Preview';
                     updatePersonForm.classList.add('hidden');
                     updateSearchIdInput.value = '';
                     fetchPersons(); 
                 } catch(error) {
                     console.error('Update person error:', error);
-                    showToast('Error: Could not update person.', true);
+                    showToast(`Error: ${error.message}`, true);
                 }
             };
             
@@ -506,7 +672,7 @@
                 if (person) {
                     personToDeleteId = person.id;
                     document.getElementById('personToDeleteDetails').innerHTML = `
-                        <strong>Name:</strong> ${person.firstName} ${person.lastName}<br>
+                        <strong>Name:</strong> ${person.firstName || ''} ${person.lastName || ''}<br>
                         <strong>ID:</strong> ${person.id}
                     `;
                     deleteConfirmation.classList.remove('hidden');
@@ -549,6 +715,20 @@
                 if (downloadBtn) {
                     const personId = downloadBtn.dataset.personId;
                     handleDownloadPerson(personId);
+                }
+            });
+
+            addProfilePictureInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    addProfilePicturePreview.src = URL.createObjectURL(file);
+                }
+            });
+
+            updateProfilePictureInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    updateProfilePicturePreview.src = URL.createObjectURL(file);
                 }
             });
 
